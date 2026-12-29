@@ -1,0 +1,6 @@
+{
+  "name": "Auto Alchemy",
+  "description": "Demo single-page website for Auto Alchemy, a luxury automotive detailing studio specializing in paint protection film (PPF), ceramic coatings, and graphene protection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

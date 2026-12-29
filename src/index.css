@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --color-asphalt: #111214;
+  --color-asphalt-deep: #0b0c0e;
+  --color-garage: #181a1e;
+  --color-garage-line: rgba(244, 241, 234, 0.14);
+  --color-orange: #ff5a1f;
+  --color-orange-hover: #ff703d;
+  --color-offwhite: #f4f1ea;
+  --color-ink: #111214;
+  --color-muted: #b0aba2;
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-asphalt: #111214;
+  --accent-orange: #ff5a1f;
+  --surface-offwhite: #f4f1ea;
+}
+
+html {
+  background-color: #111214;
+  color: #f4f1ea;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: #111214;
+  color: #f4f1ea;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Slanted garage section edges */
+.slant-top-left {
+  clip-path: polygon(0 44px, 100% 0, 100% 100%, 0 100%);
+}
+
+.slant-top-right {
+  clip-path: polygon(0 0, 100% 44px, 100% 100%, 0 100%);
+}
+
+.slant-both-light {
+  clip-path: polygon(0 52px, 100% 0, 100% calc(100% - 52px), 0 100%);
+}
+
+@media (max-width: 767px) {
+  .slant-top-left {
+    clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .slant-top-right {
+    clip-path: polygon(0 0, 100% 24px, 100% 100%, 0 100%);
+  }
+
+  .slant-both-light {
+    clip-path: polygon(0 28px, 100% 0, 100% calc(100% - 28px), 0 100%);
+  }
+}
+
+/* Intro orange stripe sweep (< 2s) */
+@keyframes stripe-sweep-bar {
+  0% {
+    transform: translateX(-115%) skewX(-14deg);
+  }
+  42% {
+    transform: translateX(-4%) skewX(-14deg);
+  }
+  60% {
+    transform: translateX(-4%) skewX(-14deg);
+  }
+  100% {
+    transform: translateX(118%) skewX(-14deg);
+  }
+}
+
+.animate-stripe-sweep {
+  animation: stripe-sweep-bar 1.45s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  will-change: transform;
+}
+
+@keyframes intro-bg-reveal {
+  0% {
+    clip-path: inset(0 0 0 0);
+  }
+  45% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+.animate-intro-curtain {
+  animation: intro-bg-reveal 1.45s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  will-change: clip-path;
+}
+
+@keyframes intro-text-pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+.animate-intro-title {
+  animation: intro-text-pop 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Crisp micro-swirl simulation layer for Before state */
+.before-swirl-layer {
+  background-image:
+    repeating-radial-gradient(
+      circle at 34% 48%,
+      rgba(244, 241, 234, 0.18) 0px,
+      transparent 1px,
+      transparent 10px
+    ),
+    repeating-radial-gradient(
+      circle at 62% 38%,
+      rgba(244, 241, 234, 0.14) 0px,
+      transparent 1px,
+      transparent 13px
+    ),
+    repeating-linear-gradient(
+      -28deg,
+      rgba(244, 241, 234, 0.05) 0px,
+      rgba(244, 241, 234, 0.05) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    linear-gradient(
+      115deg,
+      rgba(140, 142, 148, 0.24) 0%,
+      rgba(17, 18, 20, 0.18) 50%,
+      rgba(180, 178, 172, 0.16) 100%
+    );
+  mix-blend-mode: screen;
+}
+
+/* Smooth fade for lightbox / accordion */
+@keyframes quick-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-quick-fade {
+  animation: quick-fade 0.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-stripe-sweep,
+  .animate-intro-curtain,
+  .animate-intro-title,
+  .animate-quick-fade {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Date picker visibility on dark asphalt inputs */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(0.35) saturate(3) hue-rotate(340deg);
+  cursor: pointer;
+}
